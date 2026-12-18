@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Native Delivery | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i data-lucide="cloud"></i></div>
+            <div>
+                <h2>CloudNative</h2>
+                <span>DELIVERY PLATFORM</span>
+            </div>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav>
+            <a href="#" class="nav-link active"><i data-lucide="layout-dashboard"></i> Overview</a>
+            <a href="#services" class="nav-link"><i data-lucide="server"></i> Services</a>
+            <a href="#pipeline" class="nav-link"><i data-lucide="git-branch"></i> CI/CD Pipeline</a>
+            <a href="#infrastructure" class="nav-link"><i data-lucide="cloud"></i> Infrastructure</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="environment">
+                <span class="online-dot"></span>
+                <div>
+                    <strong>Environment</strong>
+                    <small>Development</small>
+                </div>
+            </div>
+            <p>Cloud Native Delivery v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <span class="breadcrumb">Workspace / Overview</span>
+                <h1>Application Overview</h1>
+            </div>
+            <div class="topbar-right">
+                <span class="status-pill"><span class="online-dot"></span> System Monitoring</span>
+                <div class="avatar">CN</div>
+            </div>
+        </header>
+
+        <section class="welcome">
+            <div>
+                <span class="eyebrow">CLOUD-NATIVE PLATFORM</span>
+                <h2>Welcome to your delivery dashboard</h2>
+                <p>Monitor your application, container and deployment pipeline from one place.</p>
+            </div>
+            <div class="welcome-icon"><i data-lucide="cloud-cog"></i></div>
+        </section>
+
+        <section class="section-heading">
+            <div>
+                <h2>System Overview</h2>
+                <p>Live application health information</p>
+            </div>
+            <span class="updated-label"> <span class="online-dot"></span> Health endpoint monitoring</span>
+        </section>
+
+        <section class="stats-grid" id="services">
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Application</span>
+                    <i data-lucide="activity"></i>
+                </div>
+                <h3 id="app-status">Checking...</h3>
+                <p>Web application status</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Health Check</span>
+                    <i data-lucide="heart-pulse"></i>
+                </div>
+                <h3 id="health-status">Checking...</h3>
+                <p>HTTP health endpoint</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Containerization</span>
+                    <i data-lucide="container"></i>
+                </div>
+                <h3>Docker</h3>
+                <p>Application packaging</p>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-top">
+                    <span>Cloud Platform</span>
+                    <i data-lucide="cloud"></i>
+                </div>
+                <h3>Microsoft Azure</h3>
+                <p>Target deployment platform</p>
+            </article>
+        </section>
+
+        <section class="content-grid">
+
+            <article class="panel" id="pipeline">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Delivery Pipeline</h2>
+                        <p>Automated application delivery workflow</p>
+                    </div>
+                    <span class="tag">CI / CD</span>
+                </div>
+
+                <div class="pipeline-list">
+                    <div class="pipeline-item">
+                        <div class="pipeline-icon"><i data-lucide="code-2"></i></div>
+                        <div><strong>Source Code</strong><small>GitHub Repository</small></div>
+                        <span class="step-number">01</span>
+                    </div>
+
+                    <div class="pipeline-item">
+                        <div class="pipeline-icon"><i data-lucide="workflow"></i></div>
+                        <div><strong>Build & Validate</strong><small>GitHub Actions</small></div>
+                        <span class="step-number">02</span>
+                    </div>
+
+                    <div class="pipeline-item">
+                        <div class="pipeline-icon"><i data-lucide="package"></i></div>
+                        <div><strong>Container Registry</strong><small>Azure Container Registry</small></div>
+                        <span class="step-number">03</span>
+                    </div>
+
+                    <div class="pipeline-item">
+                        <div class="pipeline-icon"><i data-lucide="cloud-upload"></i></div>
+                        <div><strong>Deployment</strong><small>Azure Container Apps</small></div>
+                        <span class="step-number">04</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="panel" id="infrastructure">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Infrastructure</h2>
+                        <p>Technology stack</p>
+                    </div>
+                    <i data-lucide="layers" class="heading-icon"></i>
+                </div>
+
+                <div class="tech-list">
+                    <div><span class="tech-dot python"></span> Python / Flask <small>Backend</small></div>
+                    <div><span class="tech-dot docker"></span> Docker <small>Containerization</small></div>
+                    <div><span class="tech-dot github"></span> GitHub Actions <small>Automation</small></div>
+                    <div><span class="tech-dot azure"></span> Microsoft Azure <small>Cloud</small></div>
+                </div>
+            </article>
+
+        </section>
+
+        <footer>
+            <span>Cloud Native Application Delivery</span>
+            <span>Built with Flask, Docker & Azure</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
