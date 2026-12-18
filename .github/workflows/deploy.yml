@@ -11,10 +11,11 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   validate-and-build:
-    name: Validate Application and Build Docker Image
+    name: Validate, Build and Publish Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -56,3 +57,23 @@ jobs:
       - name: Cleanup Test Container
         if: always()
         run: docker rm -f delivery-test || true
+
+      - name: Login to GitHub Container Registry
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Tag Docker Image
+        if: github.event_name == 'push'
+        run: |
+          docker tag cloud-native-delivery:${{ github.sha }} ghcr.io/shereen0128/cloud-native-delivery:${{ github.sha }}
+          docker tag cloud-native-delivery:${{ github.sha }} ghcr.io/shereen0128/cloud-native-delivery:latest
+
+      - name: Push Docker Image to GHCR
+        if: github.event_name == 'push'
+        run: |
+          docker push ghcr.io/shereen0128/cloud-native-delivery:${{ github.sha }}
+          docker push ghcr.io/shereen0128/cloud-native-delivery:latest
