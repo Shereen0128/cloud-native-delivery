@@ -1,29 +1,27 @@
 # Cloud Native Application Delivery
 
-A cloud-native application delivery project demonstrating Flask application development, Docker containerization, automated CI/CD using GitHub Actions, and Docker image publishing to GitHub Container Registry (GHCR).
+A hands-on DevOps project demonstrating Flask application development, Docker containerization, automated CI/CD using GitHub Actions, and Docker image publishing to GitHub Container Registry (GHCR).
 
 ## Project Overview
 
-This project demonstrates how to package a Python Flask application into a Docker container and automate its validation, image building, and publishing through a CI/CD pipeline.
+This project demonstrates how to package a Python Flask application into a Docker container and automate its validation, image building, testing, and publishing through a CI/CD pipeline.
 
 The application includes a web dashboard and a health-check endpoint to verify application availability.
 
 ## Architecture
 
-Developer → GitHub Repository → GitHub Actions → Automated Testing → Docker Image Build → GitHub Container Registry (GHCR)
-
-**Azure Container Apps deployment is planned as the next phase.**
+Developer → GitHub Repository → GitHub Actions → Application Validation → Docker Image Build → Container Testing → GitHub Container Registry (GHCR)
 
 ## Technologies Used
 
 - Python 3.12
 - Flask
-- Docker
 - Gunicorn
+- Docker
 - Git & GitHub
 - GitHub Actions
 - GitHub Container Registry (GHCR)
-- Microsoft Azure (planned deployment)
+- Microsoft Azure
 
 ## Project Structure
 
@@ -34,7 +32,14 @@ cloud-native-delivery/
 │   └── app.py
 │
 ├── images/
-│   └── Project screenshots
+│   ├── Dashboard.PNG
+│   ├── Docker image.PNG
+│   ├── Health Endpoint.PNG
+│   ├── Running container.PNG
+│   ├── Submission.PNG
+│   ├── containers-logs.PNG
+│   ├── gunicorn-container-logs.PNG
+│   └── Github-action-success.PNG
 │
 ├── .github/
 │   └── workflows/
@@ -50,24 +55,24 @@ cloud-native-delivery/
 ## Application Features
 
 - Flask-based web application.
-- Main dashboard accessible through `/`.
+- Main dashboard available at `/`.
 - Health-check endpoint available at `/health`.
-- JSON response for application health status.
-- Gunicorn used as the production application server.
-- Docker container runs using a non-root user.
+- JSON response indicating application health.
+- Gunicorn used as the application server.
+- Docker container configured to run as a non-root user.
 
-## Docker Implementation
+## Docker Containerization
 
-The application is containerized using Docker.
+The application was containerized using Docker.
 
-The Dockerfile:
+The Dockerfile includes:
 
-- Uses Python 3.12 slim as the base image.
-- Installs application dependencies.
-- Copies application files into the image.
-- Creates a non-root user.
-- Runs the application using Gunicorn.
-- Exposes port 5000.
+- Python 3.12 slim as the base image.
+- Installation of application dependencies.
+- Application files copied into the image.
+- Dedicated non-root user.
+- Gunicorn configuration.
+- Port 5000 exposed for application traffic.
 
 ### Build Docker Image
 
@@ -81,12 +86,10 @@ docker build -t cloud-native-delivery:v1 .
 docker run -d --name cloud-native-delivery -p 5001:5000 cloud-native-delivery:v1
 ```
 
-### Verify Application
+### Access Application
 
-Open the following URLs:
-
-- Dashboard: http://localhost:5001/
-- Health Check: http://localhost:5001/health
+- Dashboard: [http://localhost:5001/](http://localhost:5001/)
+- Health Check: [http://localhost:5001/health](http://localhost:5001/health)
 
 ### View Container Logs
 
@@ -94,11 +97,11 @@ Open the following URLs:
 docker logs cloud-native-delivery
 ```
 
-## CI/CD Pipeline – GitHub Actions
+## CI/CD Automation – GitHub Actions
 
-GitHub Actions automates the application delivery workflow whenever code is pushed to the main branch.
+GitHub Actions automates the application validation and Docker image publishing process whenever code is pushed to the main branch.
 
-The workflow performs:
+### Pipeline Workflow
 
 1. Checks out the source code.
 2. Validates the application.
@@ -107,21 +110,21 @@ The workflow performs:
 5. Verifies the application endpoints.
 6. Displays container logs.
 7. Authenticates with GitHub Container Registry.
-8. Publishes Docker images to GHCR.
+8. Pushes Docker images to GHCR.
 
-## Docker Image – GHCR
+Docker images are tagged using the Git commit SHA for version tracking, along with a `latest` tag.
+
+## GitHub Container Registry (GHCR)
 
 The Docker image is published to GitHub Container Registry.
 
-**Image:**
+**Published Image:**
 
 ```text
 ghcr.io/shereen0128/cloud-native-delivery:latest
 ```
 
-The image is also tagged using the Git commit SHA to maintain version tracking.
-
-### Pull the Image
+### Pull Docker Image
 
 ```bash
 docker pull ghcr.io/shereen0128/cloud-native-delivery:latest
@@ -129,37 +132,61 @@ docker pull ghcr.io/shereen0128/cloud-native-delivery:latest
 
 ## Security Practices
 
-- GitHub Actions uses the built-in `GITHUB_TOKEN` for GHCR authentication.
-- No credentials are hardcoded in the application.
-- Docker container runs as a non-root user.
-- `.dockerignore` excludes unnecessary files and sensitive local environment files from the Docker build context.
+- Used GitHub Actions `GITHUB_TOKEN` for GHCR authentication.
+- Avoided hardcoding credentials in the application.
+- Configured the Docker container to run as a non-root user.
+- Used `.dockerignore` to exclude unnecessary files and local environment data.
+- Used commit SHA tags for image version tracking.
 
-## Current Project Status
+## Azure Resource Management
 
-| Component | Status |
-|---|---|
-| Flask Application | Completed |
-| Dockerfile & Containerization | Completed |
-| Local Container Testing | Completed |
-| GitHub Actions CI/CD | Completed |
-| GHCR Image Publishing | Completed |
-| Azure Container Apps Deployment | Pending |
-| Public Cloud URL Verification | Pending |
+Azure was explored as the target cloud platform for the next phase of application delivery.
 
-## Future Improvements
+The project included:
 
-- Deploy the containerized application to Azure Container Apps.
-- Configure external HTTP ingress.
-- Automate cloud deployment through GitHub Actions.
-- Verify application health and monitor cloud logs.
-- Implement deployment rollback.
+- Creating a dedicated Azure Resource Group.
+- Exploring Azure Container Apps configuration.
+- Configuring the container image source using the public GHCR image.
+- Reviewing container resources and HTTP ingress settings.
+- Cleaning up the temporary Azure Resource Group and associated resources after the review.
+
+## Project Screenshots
+
+Screenshots demonstrating the application, Docker image, running container, health endpoint, logs, and successful GitHub Actions workflow are available in the `images/` directory.
+
+## Project Status
+
+| Component                      | Status    |
+| ------------------------------ | --------- |
+| Flask Application              | Completed |
+| Dockerfile                     | Completed |
+| Docker Image Build             | Completed |
+| Local Container Testing        | Completed |
+| Health Endpoint Verification   | Completed |
+| Container Logs Inspection      | Completed |
+| GitHub Actions Workflow        | Completed |
+| GHCR Image Publishing          | Completed |
+| Azure Resource Group Setup     | Completed |
+| Azure Deployment Configuration | Completed |
+| Azure Resource Cleanup         | Completed |
+
+## Key Learnings
+
+- Building and containerizing Flask applications.
+- Writing Dockerfiles and managing Docker containers.
+- Testing application endpoints inside containers.
+- Creating automated CI/CD workflows with GitHub Actions.
+- Publishing Docker images to GHCR.
+- Using commit-based image tags for version tracking.
+- Applying basic container security practices.
+- Exploring cloud resource configuration and cleanup in Azure.
 
 ## Author
 
 **Shereen Hasnain**
 
-GitHub: https://github.com/Shereen0128
+GitHub: [Shereen0128](https://github.com/Shereen0128)
 
 ---
 
-*This project is part of my hands-on learning journey in DevOps and Cloud Native Application Delivery.*
+*Built as a hands-on DevOps project focused on containerization, CI/CD automation, and cloud-native application delivery.*
